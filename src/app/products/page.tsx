@@ -39,7 +39,14 @@ export default function ProductsPage() {
         }}
       >
         {products.map((product) => (
-          <article key={product.id}>
+            <Link
+            key={product.id}
+            href={`/products/${product.id}`}
+            style={{
+                textDecoration: "none",color: "inherit",
+                }}
+>
+  <article>
             <img
               src={product.image}
               alt={product.name}
@@ -58,6 +65,7 @@ export default function ProductsPage() {
 
             <strong>${product.price}</strong>
           </article>
+          </Link>
         ))}
       </div>
     </main>
