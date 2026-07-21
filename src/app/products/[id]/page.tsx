@@ -3,14 +3,18 @@ import { notFound } from "next/navigation";
 import { products } from "@/data/products";
 
 interface ProductPageProps {
-  params: {
+  params: Promise<{
     id: string;
-  };
+  }>;
 }
 
-export default function ProductPage({ params }: ProductPageProps) {
+export default async function ProductPage({
+  params,
+}: ProductPageProps) {
+  const { id } = await params;
+
   const product = products.find(
-    (product) => product.id === Number(params.id)
+    (product) => product.id === Number(id)
   );
 
   if (!product) {
