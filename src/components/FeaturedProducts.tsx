@@ -1,3 +1,4 @@
+import Link from "next/link";
 const products = [
   {
     name: "Sculpted Clay Vase",
@@ -63,19 +64,17 @@ export default function FeaturedProducts() {
             The edit
           </h2>
         </div>
-
-        <a
-          href="#"
-          style={{
-            fontSize: "12px",
-            letterSpacing: "0.16em",
-            textTransform: "uppercase",
-            borderBottom: "1px solid #111",
-            paddingBottom: "4px",
+        <Link
+        href="/products"
+        style={{
+          color: "#222",
+          textDecoration: "none",
+          borderBottom: "1px solid #222",
+          paddingBottom: "4px",
           }}
-        >
-          View all pieces
-        </a>
+>
+  View all pieces
+</Link>
       </div>
 
       <div
