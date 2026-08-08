@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Product } from "@/types/Product";
+import FavoriteButton from "./FavoriteButton";
 
 interface ProductCardProps {
   product: Product;
@@ -7,14 +8,15 @@ interface ProductCardProps {
 
 export default function ProductCard({ product }: ProductCardProps) {
   return (
-    <Link
-      href={`/products/${product.id}`}
-      style={{
-        textDecoration: "none",
-        color: "inherit",
-      }}
-    >
-      <article>
+    <article>
+      <Link
+        href={`/products/${product.id}`}
+        style={{
+          textDecoration: "none",
+          color: "inherit",
+          display: "block",
+        }}
+      >
         <img
           src={product.image}
           alt={product.name}
@@ -26,13 +28,12 @@ export default function ProductCard({ product }: ProductCardProps) {
         />
 
         <h2>{product.name}</h2>
-
         <p>{product.category}</p>
-
         <p>{product.description}</p>
-
         <strong>${product.price}</strong>
-      </article>
-    </Link>
+      </Link>
+
+      <FavoriteButton productName={product.name} />
+    </article>
   );
 }
