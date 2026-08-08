@@ -1,7 +1,28 @@
+"use client";
+
 import Link from "next/link";
+import { useState } from "react";
+import ProductGrid from "@/components/ProductGrid";
+import SearchBar from "@/components/SearchBar";
+import CategoryFilter from "@/components/CategoryFilter";
 import { products } from "@/data/products";
 
 export default function ProductsPage() {
+  const [search, setSearch] = useState("");
+  const [selectedCategory, setSelectedCategory] = useState("All");
+
+  const filteredProducts = products.filter((product) => {
+    const matchesSearch = product.name
+      .toLowerCase()
+      .includes(search.toLowerCase());
+
+    const matchesCategory =
+      selectedCategory === "All" ||
+      product.category === selectedCategory;
+
+    return matchesSearch && matchesCategory;
+  });
+
   return (
     <main
       style={{
@@ -31,43 +52,25 @@ export default function ProductsPage() {
         All Products
       </h1>
 
-      <div
-        style={{
-          display: "grid",
-          gridTemplateColumns: "repeat(auto-fit,minmax(280px,1fr))",
-          gap: "30px",
-        }}
-      >
-        {products.map((product) => (
-            <Link
-            key={product.id}
-            href={`/products/${product.id}`}
-            style={{
-                textDecoration: "none",color: "inherit",
-                }}
->
-  <article>
-            <img
-              src={product.image}
-              alt={product.name}
-              style={{
-                width: "100%",
-                height: "350px",
-                objectFit: "cover",
-              }}
-            />
+      <SearchBar search={search} setSearch={setSearch} />
 
-            <h2>{product.name}</h2>
+      <CategoryFilter
+        selectedCategory={selectedCategory}
+        setSelectedCategory={setSelectedCategory}
+      />
 
-            <p>{product.category}</p>
-
-            <p>{product.description}</p>
-
-            <strong>${product.price}</strong>
-          </article>
-          </Link>
-        ))}
-      </div>
+      {filteredProducts.length > 0 ? (
+        <ProductGrid products={filteredProducts} />
+      ) : (
+        <p
+          style={{
+            fontSize: "18px",
+            color: "#666",
+          }}
+        >
+          No products found.
+        </p>
+      )}
     </main>
   );
 }
