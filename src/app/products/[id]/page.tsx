@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { products } from "@/data/products";
+import Reviews from "@/components/Reviews";
+import { sellers } from "@/data/sellers";
 
 interface ProductPageProps {
   params: Promise<{
@@ -20,6 +22,10 @@ export default async function ProductPage({
   if (!product) {
     notFound();
   }
+
+  const seller = sellers.find(
+  (seller) => seller.id === product.sellerId
+);
 
   return (
     <main
@@ -80,6 +86,25 @@ export default async function ProductPage({
       >
         {product.description}
       </p>
+      {seller && (
+  <p
+    style={{
+      marginTop: "24px",
+      fontSize: "16px",
+    }}
+  >
+    Made by{" "}
+    <Link
+      href={`/sellers/${seller.id}`}
+      style={{
+        color: "#111",
+        textDecoration: "underline",
+      }}
+    >
+      {seller.name}
+    </Link>
+  </p>
+)}
 
       <h2
         style={{
@@ -88,6 +113,7 @@ export default async function ProductPage({
       >
         ${product.price}
       </h2>
+      <Reviews productId={product.id} />
     </main>
   );
 }
